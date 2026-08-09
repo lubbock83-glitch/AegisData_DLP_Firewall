@@ -12,6 +12,31 @@ The problem this solves is now a board-level one: employees paste customer recor
 
 ---
 
+## Quick start
+
+Needs Node 20+ and an [Anthropic API key](https://console.anthropic.com). Supabase and Trigger.dev are optional.
+
+```sh
+npm install
+cp .env.example .env.local
+```
+
+Generate an encryption key and paste it into `.env.local` after `AEGIS_ENCRYPTION_KEY=`, then add your Anthropic key after `ANTHROPIC_API_KEY=`:
+
+```sh
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+```sh
+npm run dev
+```
+
+Open **http://localhost:3000**, click a sample prompt, and hit **Send through firewall** to watch the redaction happen. Run `npm test` for the 90-test suite — it needs no external services.
+
+That's the full Live Terminal. The Audit Ledger and Analytics tabs need Supabase; see [Running it](#running-it) below.
+
+---
+
 ## The path a prompt takes
 
 ```mermaid
@@ -115,21 +140,7 @@ tests/          90 tests — sanitization corpus + crypto properties
 
 ## Running it
 
-Prereqs: Node 20+, an [Anthropic API key](https://console.anthropic.com). Supabase and Trigger.dev are optional — see the tiers above.
-
-```sh
-npm install
-cp .env.example .env.local     # fill in ANTHROPIC_API_KEY and AEGIS_ENCRYPTION_KEY
-
-npm test                       # 90 tests, no external services needed
-npm run dev                    # console at http://localhost:3000
-```
-
-Generate the encryption key with:
-
-```sh
-openssl rand -base64 32
-```
+The minimal path is in [Quick start](#quick-start) above. This section covers the optional services and the integration surface.
 
 **For the Audit Ledger and Analytics tabs**, create a Supabase project, apply the migration, and set `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`:
 
