@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
+/*
+ * Dark-mode-only design system.
+ *
+ * This console is committed to a single dark look rather than following the OS
+ * preference: it is a SOC-style monitoring surface, and severity color coding only
+ * reads correctly against one background. A theme that flips would either wash out
+ * the risk palette or require a second, separately-tuned set of accent colors.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #07090d;
+  --bg-panel: #0d1117;
+  --bg-elevated: #131a24;
+  --border: #1f2733;
+  --border-strong: #2c3644;
+
+  --fg: #e6edf3;
+  --fg-muted: #8b97a8;
+  --fg-subtle: #5d6878;
+
+  --accent: #2f81f7;
+  --accent-dim: #1f6feb;
+
+  /* Severity ramp — used identically by badges, meters, and the ledger. */
+  --sev-critical: #ff5c5c;
+  --sev-high: #ff9f43;
+  --sev-medium: #ffd93d;
+  --sev-low: #4dabf7;
+  --sev-none: #3fb950;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-panel: var(--bg-panel);
+  --color-elevated: var(--bg-elevated);
+  --color-edge: var(--border);
+  --color-edge-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-critical: var(--sev-critical);
+  --color-high: var(--sev-high);
+  --color-medium: var(--sev-medium);
+  --color-low: var(--sev-low);
+  --color-safe: var(--sev-none);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle grid backdrop — reads as instrumentation without competing with content. */
+.aegis-grid {
+  background-image:
+    linear-gradient(to right, rgba(47, 129, 247, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(47, 129, 247, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3c4756;
+}
+
+@keyframes aegis-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.animate-pulse-dot {
+  animation: aegis-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-dot {
+    animation: none;
+  }
 }
